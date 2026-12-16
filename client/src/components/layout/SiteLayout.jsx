@@ -9,7 +9,9 @@ export default function SiteLayout() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  useEffect(() => setOpen(false), [location.pathname, location.search]);
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname, location.search]);
   const params = new URLSearchParams(location.search);
   const onSearch = location.pathname === '/search';
 
